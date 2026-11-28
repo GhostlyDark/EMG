@@ -149,7 +149,7 @@ win.webContents.setWindowOpenHandler((details) => {return {action:'deny'}})
 win.webContents.on('will-navigate', (e, nav) => {const parsed = new url(nav)
 if(parsed.origin != load)e.preventDefault()})
 
-session.defaultSession.webRequest.onHeadersReceived((details, callback) => {callback({responseHeaders: Object.assign({"Content-Security-Policy": ["frame-ancestors 'none',sandbox allow-same-origin allow-scripts"]}, details.responseHeaders)})})
+session.defaultSession.webRequest.onHeadersReceived((details, callback) => {callback({responseHeaders: Object.assign({"Content-Security-Policy": ["frame-ancestors 'none'"]}, details.responseHeaders)})})
 session.defaultSession.webRequest.onBeforeRequest(
 function(details, callback){
 const whitelist = /(^http:\/\/localhost:64064)|(^devtools:\/\/devtools\/bundled\/)/g;
