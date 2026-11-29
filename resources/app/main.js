@@ -54,7 +54,7 @@ protocol.registerSchemesAsPrivileged([
 
 Menu.setApplicationMenu(Menu.buildFromTemplate([
 	{label: 'Menu', submenu: [
-		{label: 'Reload window', accelerator: 'CmdOrCtrl+R', role: 'reload'},
+		{label: 'Reload window', accelerator: 'CmdOrCtrl+R', role: 'forceReload'},
 		{label: 'Developer tools', accelerator: 'CmdOrCtrl+I', role: 'toggleDevTools'},
 		{label: 'Increase zoom', accelerator: 'CmdOrCtrl+numadd', role: 'zoomin'},
 		{label: 'Decrease zoom', accelerator: 'CmdOrCtrl+numsub', role: 'zoomout'},
