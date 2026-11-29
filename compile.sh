@@ -19,7 +19,6 @@ build_dir="$toplvl_dir/build"
 cmake_dir="$build_dir/CMake"
 emg_dir="$build_dir/EMG"
 rsc_dir="$emg_dir/resources"
-app_dir="$rsc_dir/app"
 m64p_dir="$rsc_dir/m64p"
 plugin_dir="$m64p_dir/plugin"
 tools_dir="$toplvl_dir/tools"
@@ -62,30 +61,14 @@ fi
 
 
 
-# Check if Electron was already extracted
-
-if [[ ! $(uname -s) = Darwin* && -d "$emg_dir" && ! -f "$emg_dir"/EMG$exe ]] || [[ $(uname -s) = Darwin* && -d "$emg_dir" && ! -d "$emg_dir"/EMG.app ]]; then
-
-    echo "EMG directory appears to be incomplete. Delete folder to proceed?"
-    select yn in "Continue" "Exit"; do
-        case $yn in
-            Continue ) rm -rf "$emg_dir"; break;;
-            Exit ) exit;;
-        esac
-    done
-
-fi
-
-
-
 # Remove files from previous build
 
-if [[ -d "$cmake_dir" ]] || [[ -d "$app_dir" ]] || [[ -d "$m64p_dir" ]] ; then
+if [[ -d "$cmake_dir" ]] || [[ -d "$emg_dir" ]] ; then
 
-    echo "One or more working directories (CMake, app, m64p) already exist. Delete folders to proceed?"
+    echo "One or more working directories (CMake, EMG) already exist. Delete folders to proceed?"
     select yn in "Continue" "Exit"; do
         case $yn in
-            Continue ) rm -rf "$cmake_dir" "$app_dir" "$m64p_dir"; break;;
+            Continue ) rm -rf "$cmake_dir" "$emg_dir"; break;;
             Exit ) exit;;
         esac
     done
