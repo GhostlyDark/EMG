@@ -14,6 +14,7 @@ texture_dump = ipcRenderer.sendSync('texture_dump'),
 isWindows = ipcRenderer.sendSync('isWindows'),
 isLinux = ipcRenderer.sendSync('isLinux'),
 isMac = ipcRenderer.sendSync('isMac'),
+darkMode = (mode) => {ipcRenderer.sendSync('darkMode',localStorage.light)},
 dialogDirectory = () => {return ipcRenderer.sendSync('dialogDirectory')},
 dialogFile = (data) => {return ipcRenderer.sendSync('dialogFile', data)},
 dialogError = (title, data) => {ipcRenderer.send('dialogError', title, data)},
@@ -100,6 +101,7 @@ contextBridge.exposeInMainWorld('texture_dump',texture_dump)
 contextBridge.exposeInMainWorld('isWindows',isWindows)
 contextBridge.exposeInMainWorld('isLinux',isLinux)
 contextBridge.exposeInMainWorld('isMac',isMac)
+contextBridge.exposeInMainWorld('darkMode',darkMode)
 contextBridge.exposeInMainWorld('dialogDirectory',dialogDirectory)
 contextBridge.exposeInMainWorld('dialogFile',dialogFile)
 contextBridge.exposeInMainWorld('openPath',openPath)
@@ -113,3 +115,5 @@ contextBridge.exposeInMainWorld('jsRumble',jsRumble)
 contextBridge.exposeInMainWorld('jsMapping',jsMapping)
 contextBridge.exposeInMainWorld('showCheats',showCheats)
 contextBridge.exposeInMainWorld('writeGCA',writeGCA)
+
+darkMode()

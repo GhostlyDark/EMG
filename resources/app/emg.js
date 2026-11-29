@@ -73,6 +73,10 @@ if(!isLinux)id('master_volume').style.display = 'none'; /* hide Linux exclusive 
 
 
 
+id('moon').addEventListener('click', function(){darkMode()}) /* Native Dark Mode */
+
+
+
 const pluginFiles = pluginDir.filter(name => name.includes(ext)), pluginNames = []; /* add optional and unknown plugins */
 pluginFiles.forEach(name => pluginNames.push(name.replace(/\..*/,'')));
 

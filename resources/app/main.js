@@ -1,5 +1,5 @@
 let win, jstestChild, jstestRumble;
-const {app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, shell} = require('electron'),
+const {app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, protocol, session, shell} = require('electron'),
 {existsSync, mkdirSync, readdirSync, writeFileSync} = require('node:fs'),
 {spawn, spawnSync} = require('node:child_process'),
 url = require('node:url').URL,
@@ -62,6 +62,13 @@ Menu.setApplicationMenu(Menu.buildFromTemplate([
 		{label: 'Reset settings', accelerator: 'CmdOrCtrl+N', click(){const choice = dialog.showMessageBoxSync(win,deleteDialog);if(choice !== 1){session.defaultSession.clearStorageData();session.defaultSession.clearCache()}}},
 	]}
 ]))
+
+nativeTheme.themeSource = 'dark'
+
+ipcMain.on('darkMode', (e, mode) => {
+	(mode === 'light') ? nativeTheme.themeSource = 'light' : nativeTheme.themeSource = 'dark'
+	e.returnValue = ''
+})
 
 ipcMain.on('emuLaunch', (e, parameters) => {
 	let stdout = '';
