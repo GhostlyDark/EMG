@@ -1,6 +1,6 @@
 var id = function(id){return document.getElementById(id)};
 
-const {contextBridge,ipcRenderer} = require('electron'),
+const {contextBridge,ipcRenderer, webUtils} = require('electron'),
 testROM = ipcRenderer.sendSync('testROM'),
 mupencheat = ipcRenderer.sendSync('mupencheat'),
 pluginDir = ipcRenderer.sendSync('pluginDir'),
@@ -28,6 +28,7 @@ showCheats = (parameters) => {return ipcRenderer.sendSync('showCheats', paramete
 jsRefresh = () => {return ipcRenderer.sendSync('jsRefresh')},
 jsRumble = (padId) => {return ipcRenderer.sendSync('jsRumble', padId)},
 jsMapping = (padId) => {return ipcRenderer.sendSync('jsMapping', padId)},
+returnFilePath = (file) => {return webUtils.getPathForFile(file)},
 
 jstest = (joyinput) => {
 var joyID = function(joyID){return id(joyID)},joyvalue,joydata,jstestConfig,config;
@@ -115,5 +116,6 @@ contextBridge.exposeInMainWorld('jsRumble',jsRumble)
 contextBridge.exposeInMainWorld('jsMapping',jsMapping)
 contextBridge.exposeInMainWorld('showCheats',showCheats)
 contextBridge.exposeInMainWorld('writeGCA',writeGCA)
+contextBridge.exposeInMainWorld('returnFilePath',returnFilePath)
 
 darkMode()

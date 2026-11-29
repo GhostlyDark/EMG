@@ -644,77 +644,77 @@ function fileExtension(fpath){return fpath.slice((fpath.lastIndexOf('.') - 1 >>>
 
 id('fileInput').addEventListener('drop', function(e){ /* drag and drop for file inputs */
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(n64.includes(fileExtension(fPath)))filePath = fPath
 if(filePath != undefined){id('fileText').textContent = filePath;localStorage.setItem('filePath', filePath);hideCheats()}}})
 
 id('IPLROM').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(bios.includes(fileExtension(fPath)))IPLROM = fPath
 if(IPLROM != undefined){id('IPLROMText').textContent = IPLROM;id('IPLROMText').style.opacity = '';localStorage.setItem('IPLROM', IPLROM)}}})
 
 id('Disk').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(ndd.includes(fileExtension(fPath)))Disk = fPath
 if(Disk != undefined){id('DiskText').textContent = Disk;id('DiskText').style.opacity = '';localStorage.setItem('Disk', Disk)}}})
 
 id('gbROM1').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(gb.includes(fileExtension(fPath)))gbROM1 = fPath
 if(gbROM1 != undefined){id('gbROM1Text').textContent = gbROM1;id('gbROM1Text').style.opacity = '';localStorage.setItem('gbROM1', gbROM1)}}})
 
 id('gbROM2').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(gb.includes(fileExtension(fPath)))gbROM2 = fPath
 if(gbROM2 != undefined){id('gbROM2Text').textContent = gbROM2;id('gbROM2Text').style.opacity = '';localStorage.setItem('gbROM2', gbROM2)}}})
 
 id('gbROM3').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(gb.includes(fileExtension(fPath)))gbROM3 = fPath
 if(gbROM3 != undefined){id('gbROM3Text').textContent = gbROM3;id('gbROM3Text').style.opacity = '';localStorage.setItem('gbROM3', gbROM3)}}})
 
 id('gbROM4').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(gb.includes(fileExtension(fPath)))gbROM4 = fPath
 if(gbROM4 != undefined){id('gbROM4Text').textContent = gbROM4;id('gbROM4Text').style.opacity = '';localStorage.setItem('gbROM4', gbROM4)}}})
 
 id('gbRAM1').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(save.includes(fileExtension(fPath)))gbRAM1 = fPath
 if(gbRAM1 != undefined){id('gbRAM1Text').textContent = gbRAM1;id('gbRAM1Text').style.opacity = '';localStorage.setItem('gbRAM1', gbRAM1)}}})
 
 id('gbRAM2').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(save.includes(fileExtension(fPath)))gbRAM2 = fPath
 if(gbRAM2 != undefined){id('gbRAM2Text').textContent = gbRAM2;id('gbRAM2Text').style.opacity = '';localStorage.setItem('gbRAM2', gbRAM2)}}})
 
 id('gbRAM3').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(save.includes(fileExtension(fPath)))gbRAM3 = fPath
 if(gbRAM3 != undefined){id('gbRAM3Text').textContent = gbRAM3;id('gbRAM3Text').style.opacity = '';localStorage.setItem('gbRAM3', gbRAM3)}}})
 
 id('gbRAM4').addEventListener('drop', function(e){
 prevent(e);if(e.dataTransfer.files[0] === undefined)return
-let fPath = e.dataTransfer.files[0].path;
+let fPath = returnFilePath(e.dataTransfer.files[0]);
 if(fPath != undefined){
 if(save.includes(fileExtension(fPath)))gbRAM4 = fPath
 if(gbRAM4 != undefined){id('gbRAM4Text').textContent = gbRAM4;id('gbRAM4Text').style.opacity = '';localStorage.setItem('gbRAM4', gbRAM4)}}})
