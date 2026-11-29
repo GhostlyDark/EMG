@@ -1,5 +1,5 @@
 let win, jstestChild, jstestRumble;
-const {app, BrowserWindow, dialog, globalShortcut, ipcMain, Menu, session, shell} = require('electron'),
+const {app, BrowserWindow, dialog, ipcMain, Menu, protocol, session, shell} = require('electron'),
 {existsSync, mkdirSync, readdirSync, writeFileSync} = require('node:fs'),
 {spawn, spawnSync} = require('node:child_process'),
 url = require('node:url').URL,
@@ -22,15 +22,13 @@ stdio = ['ignore', 'pipe', 'ignore'],
 emuOptions = {cwd: cwd, detached: true, stdio: stdio},
 cheatOptions = {cwd: cwd, stdio: stdio, windowsHide: true},
 jsOptions = {cwd: cwd, stdio: stdio, timeout: 5000, windowsHide: true},
-load = 'http://localhost:64064',
+load = 'local://app/emg.htm',
 name = ' ' + app.name + ' v' + app.getVersion(),
 preferences = {preload:path(dir, 'preload.js'), disableDialogs:true},
 mainWindow = {backgroundColor:'#0f0f0f', width:1280, height:800, minWidth:923, minHeight:640, title:name, webPreferences:preferences},
-deleteDialog = {defaultId:1, cancelId:1, icon:path(dir, 'img', 'delete.png'), buttons:['Confirm','Abort'], title:' Reset settings', message:'Reset all settings?'},
-server = require(path(dir,'server.js'));
+deleteDialog = {defaultId:1, cancelId:1, icon:path(dir, 'img', 'delete.png'), buttons:['Confirm','Abort'], title:' Reset settings', message:'Reset all settings?'};
 let m64pCache = m64pShare = m64pConfig = path(appData, 'mupen64plus');
 
-if(app.requestSingleInstanceLock())server.deploy()
 if(isLinux){m64pCache = path(appData, '../', '.cache', 'mupen64plus');m64pShare = path(appData, '../', '.local', 'share', 'mupen64plus')}
 if(isMac){m64pCache = m64pShare = m64pConfig = path(appData, 'Mupen64Plus')}
 if(existsSync(dataDir)){
@@ -47,11 +45,23 @@ screenshot = path(m64pShare,'screenshot'),
 shaders = path(m64pCache,'shaders'),
 texture_dump = path(m64pShare,'texture_dump');
 
-app.commandLine.appendSwitch('disable-http-cache')
-app.commandLine.appendSwitch('no-proxy-server')
-app.commandLine.appendSwitch('ignore-connections-limit', 'localhost:64064')
 app.commandLine.appendSwitch('lang','en-US')
 app.enableSandbox()
+
+protocol.registerSchemesAsPrivileged([
+	{scheme: 'local', privileges: {standard:true, secure:true, supportFetchAPI:false}}
+])
+
+Menu.setApplicationMenu(Menu.buildFromTemplate([
+	{label: 'Menu', submenu: [
+		{label: 'Reload window', accelerator: 'CmdOrCtrl+R', role: 'reload'},
+		{label: 'Developer tools', accelerator: 'CmdOrCtrl+I', role: 'toggleDevTools'},
+		{label: 'Increase zoom', accelerator: 'CmdOrCtrl+numadd', role: 'zoomin'},
+		{label: 'Decrease zoom', accelerator: 'CmdOrCtrl+numsub', role: 'zoomout'},
+		{label: 'Reset zoom', accelerator: 'CmdOrCtrl+num0', role: 'resetzoom'},
+		{label: 'Reset settings', accelerator: 'CmdOrCtrl+N', click(){const choice = dialog.showMessageBoxSync(win,deleteDialog);if(choice !== 1){session.defaultSession.clearStorageData();session.defaultSession.clearCache()}}},
+	]}
+]))
 
 ipcMain.on('emuLaunch', (e, parameters) => {
 	let stdout = '';
@@ -124,38 +134,25 @@ ipcMain.on('showInFolder', (e, data) => {e.returnValue = shell.showItemInFolder(
 app.on('second-instance', (e) => {if(win.isMinimized()){win.restore()}else{win.focus()}})
 if(!app.requestSingleInstanceLock()){return app.quit()}
 
-Menu.setApplicationMenu(Menu.buildFromTemplate([
-	{label: 'Window', submenu: [
-		{label: 'Reload window', accelerator: 'CmdOrCtrl+R', role: 'reload'},
-		{label: 'Developer tools', accelerator: 'CmdOrCtrl+I', role: 'toggleDevTools'},
-		{label: 'Increase zoom', accelerator: 'CmdOrCtrl+numadd', role: 'zoomin'},
-		{label: 'Decrease zoom', accelerator: 'CmdOrCtrl+numsub', role: 'zoomout'},
-		{label: 'Reset zoom', accelerator: 'CmdOrCtrl+num0', role: 'resetzoom'},
-		{label: 'Reset settings', accelerator: 'CmdOrCtrl+N', click() {const choice = dialog.showMessageBoxSync(win,deleteDialog);if(choice !== 1){session.defaultSession.clearStorageData();session.defaultSession.clearCache()}}},
-	]}
-]))
-
 app.on('ready', () => {
-win = new BrowserWindow(mainWindow)
-win.setMenuBarVisibility(false)
-if(isWindows)win.minimize()
-win.maximize()
-win.focus()
-win.loadURL(load)
-win.on('page-title-updated', (e) => {e.preventDefault()})
-if(isLinux)win.setIcon(path(dir, 'img', 'emg-96.png'))
-win.webContents.setWindowOpenHandler((details) => {return {action:'deny'}})
+	protocol.registerSource('local', {
+		routes: [{match: {host: 'app'}, source: {type: 'directory', root: path(dir), headers: {'Cross-Origin-Opener-Policy': 'same-origin'}}}]
+	})
 
-win.webContents.on('will-navigate', (e, nav) => {const parsed = new url(nav)
-if(parsed.origin != load)e.preventDefault()})
+	win = new BrowserWindow(mainWindow)
+	win.setMenuBarVisibility(false)
+	if(isWindows)win.minimize()
+	win.maximize()
+	win.focus()
+	win.loadURL(load)
+	win.on('page-title-updated', (e) => {e.preventDefault()})
+	if(isLinux)win.setIcon(path(dir, 'img', 'emg-96.png'))
+	win.webContents.setWindowOpenHandler((details) => {return {action:'deny'}})
 
-session.defaultSession.webRequest.onHeadersReceived((details, callback) => {callback({responseHeaders: Object.assign({"Content-Security-Policy": ["frame-ancestors 'none'"]}, details.responseHeaders)})})
-session.defaultSession.webRequest.onBeforeRequest(
-function(details, callback){
-const whitelist = /(^http:\/\/localhost:64064)|(^devtools:\/\/devtools\/bundled\/)/g;
-if(whitelist.test(details.url)){callback({cancel:false})}
-else if(details.url.includes('%20')){callback({redirectURL: details.url.replace('%20','')})}
-else{callback({cancel:true})}})
+	win.webContents.on('will-navigate', (e, nav) => {
+		const parsed = new url(nav)
+		if(parsed.origin != load)e.preventDefault()
+	})
 
-win.on('closed', () => {app.exit()})
+	win.on('closed', () => {app.exit()})
 })
