@@ -642,82 +642,71 @@ dragDrop.forEach(inp => {id(inp).addEventListener('dragover', prevent, false)}) 
 function prevent(e){e.preventDefault();e.stopPropagation()}
 function fileExtension(fpath){return fpath.slice((fpath.lastIndexOf('.') - 1 >>> 0) + 2).toLowerCase()} /* return file extension */
 
-id('fileInput').addEventListener('drop', function(e){ /* drag and drop for file inputs */
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('fileInput').addEventListener('drop', function(e){prevent(e); /* drag and drop for file inputs */
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(n64.includes(fileExtension(fPath)))filePath = fPath
-if(filePath != undefined){id('fileText').textContent = filePath;localStorage.setItem('filePath', filePath);hideCheats()}}})
+if(fPath === undefined)return
+if(n64.includes(fileExtension(fPath))){id('fileText').textContent = filePath = fPath;localStorage.setItem('filePath', fPath);hideCheats()}})
 
-id('IPLROM').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('IPLROM').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(bios.includes(fileExtension(fPath)))IPLROM = fPath
-if(IPLROM != undefined){id('IPLROMText').textContent = IPLROM;id('IPLROMText').style.opacity = '';localStorage.setItem('IPLROM', IPLROM)}}})
+if(fPath === undefined)return
+if(bios.includes(fileExtension(fPath))){IPLROM = id('IPLROMText').textContent = fPath;id('IPLROMText').style.opacity = '';localStorage.setItem('IPLROM', fPath)}})
 
-id('Disk').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('Disk').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(ndd.includes(fileExtension(fPath)))Disk = fPath
-if(Disk != undefined){id('DiskText').textContent = Disk;id('DiskText').style.opacity = '';localStorage.setItem('Disk', Disk)}}})
+if(fPath === undefined)return
+if(ndd.includes(fileExtension(fPath))){Disk = id('DiskText').textContent = fPath;id('DiskText').style.opacity = '';localStorage.setItem('Disk', fPath)}})
 
-id('gbROM1').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('gbROM1').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(gb.includes(fileExtension(fPath)))gbROM1 = fPath
-if(gbROM1 != undefined){id('gbROM1Text').textContent = gbROM1;id('gbROM1Text').style.opacity = '';localStorage.setItem('gbROM1', gbROM1)}}})
+if(fPath === undefined)return
+if(gb.includes(fileExtension(fPath))){gbROM1 = id('gbROM1Text').textContent = fPath;id('gbROM1Text').style.opacity = '';localStorage.setItem('gbROM1', fPath)}})
 
-id('gbROM2').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('gbROM2').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(gb.includes(fileExtension(fPath)))gbROM2 = fPath
-if(gbROM2 != undefined){id('gbROM2Text').textContent = gbROM2;id('gbROM2Text').style.opacity = '';localStorage.setItem('gbROM2', gbROM2)}}})
+if(fPath === undefined)return
+if(gb.includes(fileExtension(fPath))){gbROM2 = id('gbROM2Text').textContent = fPath;id('gbROM2Text').style.opacity = '';localStorage.setItem('gbROM2', fPath)}})
 
-id('gbROM3').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('gbROM3').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(gb.includes(fileExtension(fPath)))gbROM3 = fPath
-if(gbROM3 != undefined){id('gbROM3Text').textContent = gbROM3;id('gbROM3Text').style.opacity = '';localStorage.setItem('gbROM3', gbROM3)}}})
+if(fPath === undefined)return
+if(gb.includes(fileExtension(fPath))){gbROM3 = id('gbROM3Text').textContent = fPath;id('gbROM3Text').style.opacity = '';localStorage.setItem('gbROM3', fPath)}})
 
-id('gbROM4').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('gbROM4').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(gb.includes(fileExtension(fPath)))gbROM4 = fPath
-if(gbROM4 != undefined){id('gbROM4Text').textContent = gbROM4;id('gbROM4Text').style.opacity = '';localStorage.setItem('gbROM4', gbROM4)}}})
+if(fPath === undefined)return
+if(gb.includes(fileExtension(fPath))){gbROM4 = id('gbROM4Text').textContent = fPath;id('gbROM4Text').style.opacity = '';localStorage.setItem('gbROM4', fPath)}})
 
-id('gbRAM1').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('gbRAM1').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(save.includes(fileExtension(fPath)))gbRAM1 = fPath
-if(gbRAM1 != undefined){id('gbRAM1Text').textContent = gbRAM1;id('gbRAM1Text').style.opacity = '';localStorage.setItem('gbRAM1', gbRAM1)}}})
+if(fPath === undefined)return
+if(save.includes(fileExtension(fPath))){gbRAM1 = id('gbRAM1Text').textContent = fPath;id('gbRAM1Text').style.opacity = '';localStorage.setItem('gbRAM1', fPath)}})
 
-id('gbRAM2').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('gbRAM2').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(save.includes(fileExtension(fPath)))gbRAM2 = fPath
-if(gbRAM2 != undefined){id('gbRAM2Text').textContent = gbRAM2;id('gbRAM2Text').style.opacity = '';localStorage.setItem('gbRAM2', gbRAM2)}}})
+if(fPath === undefined)return
+if(save.includes(fileExtension(fPath))){gbRAM2 = id('gbRAM2Text').textContent = fPath;id('gbRAM2Text').style.opacity = '';localStorage.setItem('gbRAM2', fPath)}})
 
-id('gbRAM3').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('gbRAM3').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(save.includes(fileExtension(fPath)))gbRAM3 = fPath
-if(gbRAM3 != undefined){id('gbRAM3Text').textContent = gbRAM3;id('gbRAM3Text').style.opacity = '';localStorage.setItem('gbRAM3', gbRAM3)}}})
+if(fPath === undefined)return
+if(save.includes(fileExtension(fPath))){gbRAM3 = id('gbRAM3Text').textContent = fPath;id('gbRAM3Text').style.opacity = '';localStorage.setItem('gbRAM3', fPath)}})
 
-id('gbRAM4').addEventListener('drop', function(e){
-prevent(e);if(e.dataTransfer.files[0] === undefined)return
+id('gbRAM4').addEventListener('drop', function(e){prevent(e);
+if(e.dataTransfer.files[0] === undefined)return
 let fPath = returnFilePath(e.dataTransfer.files[0]);
-if(fPath != undefined){
-if(save.includes(fileExtension(fPath)))gbRAM4 = fPath
-if(gbRAM4 != undefined){id('gbRAM4Text').textContent = gbRAM4;id('gbRAM4Text').style.opacity = '';localStorage.setItem('gbRAM4', gbRAM4)}}})
+if(fPath === undefined)return
+if(save.includes(fileExtension(fPath))){gbRAM4 = id('gbRAM4Text').textContent = fPath;id('gbRAM4Text').style.opacity = '';localStorage.setItem('gbRAM4', fPath)}})
 
 
 
@@ -728,7 +717,7 @@ fileResult = dialogFile({name:'N64 ROM',extensions:n64});
 if(fileResult != undefined){filePath = fileResult;
 if(filePath != undefined){id('fileText').textContent = filePath;localStorage.setItem('filePath', filePath);hideCheats()}}})
 
-id('clearIPLROM').addEventListener('click', function(){IPLROM = id('IPLROMText').textContent = '.bin, .rom, .n64, .v64, .z64';id('IPLROMText').style.opacity = '0.7';localStorage.removeItem('IPLROM')})
+id('clearIPLROM').addEventListener('click', function(){IPLROM = '';id('IPLROMText').textContent = '.bin, .rom, .n64, .v64, .z64';id('IPLROMText').style.opacity = '0.7';localStorage.removeItem('IPLROM')})
 if(localStorage.getItem('IPLROM') === null){IPLROM = '';id('IPLROMText').textContent = '.bin, .rom, .n64, .v64, .z64';id('IPLROMText').style.opacity = '0.7'}
 if(localStorage.getItem('IPLROM') != null){IPLROM = localStorage.getItem('IPLROM');id('IPLROMText').textContent = IPLROM;id('IPLROMText').style.opacity = ''}
 id('IPLROM').addEventListener('click', function(){
@@ -736,7 +725,7 @@ IPLROMResult = dialogFile({name:'64DD IPL',extensions:bios})
 if(IPLROMResult != undefined){IPLROM = IPLROMResult.toString();
 if(IPLROM != undefined){id('IPLROMText').textContent = IPLROM;id('IPLROMText').style.opacity = '';localStorage.setItem('IPLROM', IPLROM)}}})
 
-id('clearDisk').addEventListener('click', function(){Disk = id('DiskText').textContent = '.d64, .ndd';id('DiskText').style.opacity = '0.7';localStorage.removeItem('Disk')})
+id('clearDisk').addEventListener('click', function(){Disk = '';id('DiskText').textContent = '.d64, .ndd';id('DiskText').style.opacity = '0.7';localStorage.removeItem('Disk')})
 if(localStorage.getItem('Disk') === null){Disk = '';id('DiskText').textContent = '.d64, .ndd';id('DiskText').style.opacity = '0.7'}
 if(localStorage.getItem('Disk') != null){Disk = localStorage.getItem('Disk');id('DiskText').textContent = Disk;id('DiskText').style.opacity = ''}
 id('Disk').addEventListener('click', function(){
@@ -744,7 +733,7 @@ DiskResult = dialogFile({name:'64DD Disk',extensions:ndd})
 if(DiskResult != undefined){Disk = DiskResult.toString();
 if(Disk != undefined){id('DiskText').textContent = Disk;id('DiskText').style.opacity = '';localStorage.setItem('Disk', Disk)}}})
 
-id('cleargbROM1').addEventListener('click', function(){gbROM1 = id('gbROM1Text').textContent = '.gb, .gbc';id('gbROM1Text').style.opacity = '0.7';localStorage.removeItem('gbROM1')})
+id('cleargbROM1').addEventListener('click', function(){gbROM1 = '';id('gbROM1Text').textContent = '.gb, .gbc';id('gbROM1Text').style.opacity = '0.7';localStorage.removeItem('gbROM1')})
 if(localStorage.getItem('gbROM1') === null){gbROM1 = '';id('gbROM1Text').textContent = '.gb, .gbc';id('gbROM1Text').style.opacity = '0.7'}
 if(localStorage.getItem('gbROM1') != null){gbROM1 = localStorage.getItem('gbROM1');id('gbROM1Text').textContent = gbROM1;id('gbROM1Text').style.opacity = ''}
 id('gbROM1').addEventListener('click', function(){
@@ -752,7 +741,7 @@ gbROM1Result = dialogFile({name:'GB ROM',extensions:gb})
 if(gbROM1Result != undefined){gbROM1 = gbROM1Result.toString();
 if(gbROM1 != undefined){id('gbROM1Text').textContent = gbROM1;id('gbROM1Text').style.opacity = '';localStorage.setItem('gbROM1', gbROM1)}}})
 
-id('cleargbROM2').addEventListener('click', function(){gbROM2 = id('gbROM2Text').textContent = '.gb, .gbc';id('gbROM2Text').style.opacity = '0.7';localStorage.removeItem('gbROM2')})
+id('cleargbROM2').addEventListener('click', function(){gbROM2 = '';id('gbROM2Text').textContent = '.gb, .gbc';id('gbROM2Text').style.opacity = '0.7';localStorage.removeItem('gbROM2')})
 if(localStorage.getItem('gbROM2') === null){gbROM2 = '';id('gbROM2Text').textContent = '.gb, .gbc';id('gbROM2Text').style.opacity = '0.7'}
 if(localStorage.getItem('gbROM2') != null){gbROM2 = localStorage.getItem('gbROM2');id('gbROM2Text').textContent = gbROM2;id('gbROM2Text').style.opacity = ''}
 id('gbROM2').addEventListener('click', function(){
@@ -760,7 +749,7 @@ gbROM2Result = dialogFile({name:'GB ROM',extensions:gb})
 if(gbROM2Result != undefined){gbROM2 = gbROM2Result.toString();
 if(gbROM2 != undefined){id('gbROM2Text').textContent = gbROM2;id('gbROM2Text').style.opacity = '';localStorage.setItem('gbROM2', gbROM2)}}})
 
-id('cleargbROM3').addEventListener('click', function(){gbROM3 = id('gbROM3Text').textContent = '.gb, .gbc';id('gbROM3Text').style.opacity = '0.7';localStorage.removeItem('gbROM3')})
+id('cleargbROM3').addEventListener('click', function(){gbROM3 = '';id('gbROM3Text').textContent = '.gb, .gbc';id('gbROM3Text').style.opacity = '0.7';localStorage.removeItem('gbROM3')})
 if(localStorage.getItem('gbROM3') === null){gbROM3 = '';id('gbROM3Text').textContent = '.gb, .gbc';id('gbROM3Text').style.opacity = '0.7'}
 if(localStorage.getItem('gbROM3') != null){gbROM3 = localStorage.getItem('gbROM3');id('gbROM3Text').textContent = gbROM3;id('gbROM3Text').style.opacity = ''}
 id('gbROM3').addEventListener('click', function(){
@@ -768,7 +757,7 @@ gbROM3Result = dialogFile({name:'GB ROM',extensions:gb})
 if(gbROM3Result != undefined){gbROM3 = gbROM3Result.toString();
 if(gbROM3 != undefined){id('gbROM3Text').textContent = gbROM3;id('gbROM3Text').style.opacity = '';localStorage.setItem('gbROM3', gbROM3)}}})
 
-id('cleargbROM4').addEventListener('click', function(){gbROM4 = id('gbROM4Text').textContent = '.gb, .gbc';id('gbROM4Text').style.opacity = '0.7';localStorage.removeItem('gbROM4')})
+id('cleargbROM4').addEventListener('click', function(){gbROM4 = '';id('gbROM4Text').textContent = '.gb, .gbc';id('gbROM4Text').style.opacity = '0.7';localStorage.removeItem('gbROM4')})
 if(localStorage.getItem('gbROM4') === null){gbROM4 = '';id('gbROM4Text').textContent = '.gb, .gbc';id('gbROM4Text').style.opacity = '0.7'}
 if(localStorage.getItem('gbROM4') != null){gbROM4 = localStorage.getItem('gbROM4');id('gbROM4Text').textContent = gbROM4;id('gbROM4Text').style.opacity = ''}
 id('gbROM4').addEventListener('click', function(){
@@ -776,7 +765,7 @@ gbROM4Result = dialogFile({name:'GB ROM',extensions:gb})
 if(gbROM4Result != undefined){gbROM4 = gbROM4Result.toString();
 if(gbROM4 != undefined){id('gbROM4Text').textContent = gbROM4;id('gbROM4Text').style.opacity = '';localStorage.setItem('gbROM4', gbROM4)}}})
 
-id('cleargbRAM1').addEventListener('click', function(){gbRAM1 = id('gbRAM1Text').textContent = '.sav';id('gbRAM1Text').style.opacity = '0.7';localStorage.removeItem('gbRAM1')})
+id('cleargbRAM1').addEventListener('click', function(){gbRAM1 = '';id('gbRAM1Text').textContent = '.sav';id('gbRAM1Text').style.opacity = '0.7';localStorage.removeItem('gbRAM1')})
 if(localStorage.getItem('gbRAM1') === null){gbRAM1 = '';id('gbRAM1Text').textContent = '.sav';id('gbRAM1Text').style.opacity = '0.7'}
 if(localStorage.getItem('gbRAM1') != null){gbRAM1 = localStorage.getItem('gbRAM1');id('gbRAM1Text').textContent = gbRAM1;id('gbRAM1Text').style.opacity = ''}
 id('gbRAM1').addEventListener('click', function(){
@@ -784,7 +773,7 @@ gbRAM1Result = dialogFile({name:'GB Save File',extensions:save})
 if(gbRAM1Result != undefined){gbRAM1 = gbRAM1Result.toString();
 if(gbRAM1 != undefined){id('gbRAM1Text').textContent = gbRAM1;id('gbRAM1Text').style.opacity = '';localStorage.setItem('gbRAM1', gbRAM1)}}})
 
-id('cleargbRAM2').addEventListener('click', function(){gbRAM2 = id('gbRAM2Text').textContent = '.sav';id('gbRAM2Text').style.opacity = '0.7';localStorage.removeItem('gbRAM2')})
+id('cleargbRAM2').addEventListener('click', function(){gbRAM2 = '';id('gbRAM2Text').textContent = '.sav';id('gbRAM2Text').style.opacity = '0.7';localStorage.removeItem('gbRAM2')})
 if(localStorage.getItem('gbRAM2') === null){gbRAM2 = '';id('gbRAM2Text').textContent = '.sav';id('gbRAM2Text').style.opacity = '0.7'}
 if(localStorage.getItem('gbRAM2') != null){gbRAM2 = localStorage.getItem('gbRAM2');id('gbRAM2Text').textContent = gbRAM2;id('gbRAM2Text').style.opacity = ''}
 id('gbRAM2').addEventListener('click', function(){
@@ -792,7 +781,7 @@ gbRAM2Result = dialogFile({name:'GB Save File',extensions:save})
 if(gbRAM2Result != undefined){gbRAM2 = gbRAM2Result.toString();
 if(gbRAM2 != undefined){id('gbRAM2Text').textContent = gbRAM2;id('gbRAM2Text').style.opacity = '';localStorage.setItem('gbRAM2', gbRAM2)}}})
 
-id('cleargbRAM3').addEventListener('click', function(){gbRAM3 = id('gbRAM3Text').textContent = '.sav';id('gbRAM3Text').style.opacity = '0.7';localStorage.removeItem('gbRAM3')})
+id('cleargbRAM3').addEventListener('click', function(){gbRAM3 = '';id('gbRAM3Text').textContent = '.sav';id('gbRAM3Text').style.opacity = '0.7';localStorage.removeItem('gbRAM3')})
 if(localStorage.getItem('gbRAM3') === null){gbRAM3 = '';id('gbRAM3Text').textContent = '.sav';id('gbRAM3Text').style.opacity = '0.7'}
 if(localStorage.getItem('gbRAM3') != null){gbRAM3 = localStorage.getItem('gbRAM3');id('gbRAM3Text').textContent = gbRAM3;id('gbRAM3Text').style.opacity = ''}
 id('gbRAM3').addEventListener('click', function(){
@@ -800,7 +789,7 @@ gbRAM3Result = dialogFile({name:'GB Save File',extensions:save})
 if(gbRAM3Result != undefined){gbRAM3 = gbRAM3Result.toString();
 if(gbRAM3 != undefined){id('gbRAM3Text').textContent = gbRAM3;id('gbRAM3Text').style.opacity = '';localStorage.setItem('gbRAM3', gbRAM3)}}})
 
-id('cleargbRAM4').addEventListener('click', function(){gbRAM4 = id('gbRAM4Text').textContent = '.sav';id('gbRAM4Text').style.opacity = '0.7';localStorage.removeItem('gbRAM4')})
+id('cleargbRAM4').addEventListener('click', function(){gbRAM4 = '';id('gbRAM4Text').textContent = '.sav';id('gbRAM4Text').style.opacity = '0.7';localStorage.removeItem('gbRAM4')})
 if(localStorage.getItem('gbRAM4') === null){gbRAM4 = '';id('gbRAM4Text').textContent = '.sav';id('gbRAM4Text').style.opacity = '0.7'}
 if(localStorage.getItem('gbRAM4') != null){gbRAM4 = localStorage.getItem('gbRAM4');id('gbRAM4Text').textContent = gbRAM4;id('gbRAM4Text').style.opacity = ''}
 id('gbRAM4').addEventListener('click', function(){
