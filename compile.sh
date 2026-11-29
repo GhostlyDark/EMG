@@ -7,7 +7,7 @@ set -ex
 # Parameters
 
 threads="${1:-$(nproc || getconf _NPROCESSORS_ONLN)}"
-electron="v22.3.27"
+electron="v45.5.0"
 
 
 

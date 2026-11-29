@@ -20,7 +20,7 @@ EMG is a launcher for [mupen64plus](https://github.com/GhostlyDark/mupen64plus-c
 
 - **CPU:** SSE3 capable (Electron)
 - **GPU:** OpenGL 2.1 (Rice), OpenGL 3.3 (Angrylion Plus, GLideN64), Vulkan 1.1 (Parallel RDP)
-- **OS:** 64-bit version of Windows 10, Linux (e.g. Ubuntu 24.04) or macOS 10.13
+- **OS:** 64-bit version of Windows 10, Linux (e.g. Ubuntu 24.04) or macOS 13
 
 **GameCube adapter:**
 
@@ -143,10 +143,10 @@ chmod u+x compile.sh
 
 Download a compatible version of Xcode:
 
-- macOS 10.13: Xcode 10.1
-- macOS 10.14: Xcode 11.3.1
-- macOS 10.15: Xcode 12.4
-- macOS 11: Xcode 13.2.1
+- macOS 13: Xcode 15.2
+- macOS 14: Xcode 16.2
+- macOS 15: Xcode 26.3
+- macOS 26: Xcode 27.2
 
 After downloading an `.xip` archive, extract and move `Xcode.app` into the `/Applications` folder and run it.
 
