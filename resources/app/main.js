@@ -54,7 +54,7 @@ protocol.registerSchemesAsPrivileged([
 
 Menu.setApplicationMenu(Menu.buildFromTemplate([
 	{label: 'Menu', submenu: [
-		{label: 'Reload window', accelerator: 'CmdOrCtrl+R', role: 'forceReload'},
+		{label: 'Reload window', accelerator: 'CmdOrCtrl+R', role: 'reload'},
 		{label: 'Developer tools', accelerator: 'CmdOrCtrl+I', role: 'toggleDevTools'},
 		{label: 'Increase zoom', accelerator: 'CmdOrCtrl+numadd', role: 'zoomin'},
 		{label: 'Decrease zoom', accelerator: 'CmdOrCtrl+numsub', role: 'zoomout'},
@@ -143,7 +143,7 @@ if(!app.requestSingleInstanceLock()){return app.quit()}
 
 app.on('ready', () => {
 	protocol.registerSource('local', {
-		routes: [{match: {host: 'app'}, source: {type: 'directory', root: path(dir), headers: {'Cross-Origin-Opener-Policy': 'same-origin'}}}]
+		routes: [{match: {host: 'app'}, source: {type: 'directory', root: path(dir), headers: {'Cache-Control': 'no-store', 'Cross-Origin-Opener-Policy': 'same-origin'}}}]
 	})
 
 	win = new BrowserWindow(mainWindow)
