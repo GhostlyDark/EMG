@@ -95,7 +95,6 @@ else if(name.includes('mupen64plus-input-')){id('inputCustom').appendChild(newPl
 else if(name.includes('mupen64plus-rsp-')){id('rspCustom').appendChild(newPlugin);id('rspCustom').style.display = 'block'}
 else if(name.includes('mupen64plus-video-')){
 if(newPlugin.textContent === 'rt64'){newPlugin.textContent = 'RT64';id('gfxModern').appendChild(newPlugin)}
-else if(newPlugin.textContent === 'softrdp'){newPlugin.textContent = 'SoftRDP';id('gfxModern').appendChild(newPlugin)}
 else{id('gfxCustom').appendChild(newPlugin);id('gfxCustom').style.display = 'block'}}}}
 
 

@@ -246,7 +246,6 @@ ExternalProject_Add(mupen64plus-video-GLideN64
     BINARY_DIR ${CMAKE_BINARY_DIR}/mupen64plus-video-GLideN64/projects/cmake
 
     BUILD_BYPRODUCTS ${CMAKE_BINARY_DIR}/mupen64plus-video-GLideN64/projects/cmake/plugin/Release/mupen64plus-video-GLideN64${LIB_EXT}
-
 )
 
 # mupen64plus-video-parallel
@@ -260,6 +259,24 @@ ExternalProject_Add(mupen64plus-video-parallel
     BINARY_DIR ${CMAKE_BINARY_DIR}/mupen64plus-video-parallel
 
     BUILD_BYPRODUCTS ${CMAKE_BINARY_DIR}/mupen64plus-video-parallel/mupen64plus-video-parallel${LIB_EXT}
+)
+
+# mupen64plus-video-softrdp
+ExternalProject_Add(mupen64plus-video-softrdp
+    SOURCE_DIR ${SOURCEDIR}/mupen64plus-video-softrdp/
+
+    CONFIGURE_COMMAND ""
+    INSTALL_COMMAND ""
+
+    BUILD_COMMAND make mupen64plus -f ${SOURCEDIR}/mupen64plus-video-softrdp/Makefile
+        SRCDIR=${SOURCEDIR}/mupen64plus-video-softrdp/src
+        BUILD_DIR=${CMAKE_CURRENT_BINARY_DIR}/mupen64plus-video-softrdp/build
+        OBJ_DIR=${CMAKE_CURRENT_BINARY_DIR}/mupen64plus-video-softrdp/build/obj
+        WINDOWS=0
+
+    BUILD_IN_SOURCE True
+
+    BUILD_BYPRODUCTS ${CMAKE_BINARY_DIR}/mupen64plus-video-softrdp/build/mupen64plus-video-softrdp${LIB_EXT}
 )
 
 # mupen64plus-video-rice
@@ -389,6 +406,9 @@ set(GLIDEN64_INI ${SOURCEDIR}/mupen64plus-video-GLideN64/ini/GLideN64.custom.ini
 ExternalProject_Get_property(mupen64plus-video-parallel BUILD_BYPRODUCTS)
 set(MUPEN64PLUS_PLUGIN_GFX_PARALLEL ${BUILD_BYPRODUCTS})
 
+ExternalProject_Get_property(mupen64plus-video-softrdp BUILD_BYPRODUCTS)
+set(MUPEN64PLUS_PLUGIN_GFX_SOFTRDP ${BUILD_BYPRODUCTS})
+
 ExternalProject_Get_property(mupen64plus-video-rice BUILD_BYPRODUCTS)
 set(MUPEN64PLUS_PLUGIN_GFX_RICE ${BUILD_BYPRODUCTS})
 set(RICE_INI ${SOURCEDIR}/mupen64plus-video-rice/data/RiceVideoLinux.ini)
@@ -444,6 +464,8 @@ install(FILES ${MUPEN64PLUS_PLUGIN_GFX_ANGRYLION} DESTINATION ${INSTALL_PATH}/pl
 install(FILES ${MUPEN64PLUS_PLUGIN_GFX_GLIDEN64} DESTINATION ${INSTALL_PATH}/plugin)
 
 install(FILES ${MUPEN64PLUS_PLUGIN_GFX_PARALLEL} DESTINATION ${INSTALL_PATH}/plugin)
+
+install(FILES ${MUPEN64PLUS_PLUGIN_GFX_SOFTRDP} DESTINATION ${INSTALL_PATH}/plugin)
 
 install(FILES ${MUPEN64PLUS_PLUGIN_GFX_RICE} DESTINATION ${INSTALL_PATH}/plugin)
 
