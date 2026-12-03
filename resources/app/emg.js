@@ -46,13 +46,13 @@ m64p_joykeys = [
 'JoyMappingStop3','JoyMappingFullscreen3','JoyMappingSaveState3','JoyMappingLoadState3','JoyMappingIncrementSlot3','JoyMappingReset3','JoyMappingSpeedDown3','JoyMappingSpeedUp3','JoyMappingScreenshot3','JoyMappingPause3','JoyMappingMute3','JoyMappingIncreaseVolume3','JoyMappingDecreaseVolume3','JoyMappingFastForward3','JoyMappingFrameAdvance3','JoyMappingGameshark3',
 'JoyMappingStop4','JoyMappingFullscreen4','JoyMappingSaveState4','JoyMappingLoadState4','JoyMappingIncrementSlot4','JoyMappingReset4','JoyMappingSpeedDown4','JoyMappingSpeedUp4','JoyMappingScreenshot4','JoyMappingPause4','JoyMappingMute4','JoyMappingIncreaseVolume4','JoyMappingDecreaseVolume4','JoyMappingFastForward4','JoyMappingFrameAdvance4','JoyMappingGameshark4'],
 
-defaultPlugins = ['mupen64plus-audio-sdl','mupen64plus-input-sdl','mupen64plus-input-gca','mupen64plus-input-raphnetraw','mupen64plus-rsp-hle','mupen64plus-rsp-parallel','mupen64plus-rsp-cxd4','mupen64plus-rsp-z64','mupen64plus-video-GLideN64','mupen64plus-video-angrylion-plus','mupen64plus-video-parallel','mupen64plus-video-rice','mupen64plus-video-glide64mk2'],
+defaultPlugins = ['mupen64plus-audio-sdl','mupen64plus-input-sdl','mupen64plus-input-gca','mupen64plus-input-raphnetraw','mupen64plus-rsp-hle','mupen64plus-rsp-parallel','mupen64plus-rsp-cxd4','mupen64plus-rsp-z64','mupen64plus-video-GLideN64','mupen64plus-video-angrylion-plus','mupen64plus-video-parallel','mupen64plus-video-softrdp','mupen64plus-video-rice','mupen64plus-video-glide64mk2'],
 
 overscan = ['OverscanNtscTop','OverscanNtscLeft','OverscanNtscRight','OverscanNtscBottom','OverscanPalTop','OverscanPalLeft','OverscanPalRight','OverscanPalBottom'],
 
 overscan_parallel = ['ParallelCropOverscanTop','ParallelCropOverscanLeft','ParallelCropOverscanRight','ParallelCropOverscanBottom'],
 
-sliders = [...overscan,'SiDmaDuration','VOLUME_ADJUST','VOLUME_DEFAULT','AnalogDeadzone1','AnalogDeadzone2','AnalogDeadzone3','AnalogDeadzone4','AnalogPeak1','AnalogPeak2','AnalogPeak3','AnalogPeak4','control_stick_deadzone','control_stick_sensitivity','c_stick_deadzone','trigger_threshold','MouseSensitivityX','MouseSensitivityY','NumWorkers','GammaCorrectionLevel','txCacheSize','txHiresVramLimit','fontSize',...overscan_parallel,'ParallelVerticalStretch','PolygonOffsetFactor','PolygonOffsetUnits','polygon_offset_factor','polygon_offset_units','ghq_cache_size'],
+sliders = [...overscan,'SiDmaDuration','VOLUME_ADJUST','VOLUME_DEFAULT','AnalogDeadzone1','AnalogDeadzone2','AnalogDeadzone3','AnalogDeadzone4','AnalogPeak1','AnalogPeak2','AnalogPeak3','AnalogPeak4','control_stick_deadzone','control_stick_sensitivity','c_stick_deadzone','trigger_threshold','MouseSensitivityX','MouseSensitivityY','NumWorkers','GammaCorrectionLevel','txCacheSize','txHiresVramLimit','fontSize',...overscan_parallel,'ParallelVerticalStretch','softrdpWorkers','PolygonOffsetFactor','PolygonOffsetUnits','polygon_offset_factor','polygon_offset_units','ghq_cache_size'],
 
 dropdowns = [
 'emumode','resolution','CountPerOp','CountPerOpDenomPot','CurrentStateSlot', /* mupen64plus */
@@ -911,6 +911,7 @@ document.addEventListener('keyup', function(e){if(e.ctrlKey && e.which == 76){id
 id('videoLink').addEventListener('click', function(){
 if(id('gfx').value.includes('angrylion')){id('videoLink').href = '#angrylionAnchor'}
 else if(id('gfx').value.includes('parallel')){id('videoLink').href = '#parallelAnchor'}
+else if(id('gfx').value.includes('softrdp')){id('videoLink').href = '#softrdpAnchor'}
 else if(id('gfx').value.includes('rice')){id('videoLink').href = '#riceAnchor'}
 else if(id('gfx').value.includes('glide64mk2')){id('videoLink').href = '#glideAnchor'}
 else{id('videoLink').href = '#videoAnchor'}})
@@ -1001,7 +1002,7 @@ RandomizeInterrupt = 'Core[RandomizeInterrupt]=' + id('RandomizeInterrupt').chec
 EnableDebugger = 'Core[EnableDebugger]=false',
 SWAP_CHANNELS = 'Audio-SDL[SWAP_CHANNELS]=' + id('SWAP_CHANNELS').checked,
 AUDIO_SYNC = 'Audio-SDL[AUDIO_SYNC]=' + id('AUDIO_SYNC').checked,
-VOLUME_CONTROL_TYPE = id('VOLUME_CONTROL_TYPE').checked ? 'Audio-SDL[VOLUME_CONTROL_TYPE]=2' : 'Audio-SDL[VOLUME_CONTROL_TYPE]=1',
+VOLUME_CONTROL_TYPE = 'Audio-SDL[VOLUME_CONTROL_TYPE]=' + (id('VOLUME_CONTROL_TYPE').checked ? '2' : '1'),
 
 Parallel = 'Video-AngrylionPlus[Parallel]=' + id('Parallel').checked,
 BusyLoop = 'Video-AngrylionPlus[BusyLoop]=' + id('BusyLoop').checked,
@@ -1021,6 +1022,12 @@ ParallelNativeTextRECT = 'Video-Parallel[NativeTextRECT]=' + id('ParallelNativeT
 ParallelSynchronousRDP = 'Video-Parallel[SynchronousRDP]=' + id('ParallelSynchronousRDP').checked,
 ParallelWidescreenStretch = 'Video-Parallel[WidescreenStretch]=' + id('ParallelWidescreenStretch').checked,
 ParallelCropOverscanEnable = 'Video-Parallel[CropOverscanEnable]=' + id('ParallelCropOverscanEnable').checked,
+
+softrdpScale = 'Video-SoftRDP[Scale]=' + (id('softrdpScale').checked ? '2' : '1'),
+softrdpDisableVIDitherFilter = 'Video-SoftRDP[DisableVIDitherFilter]=' + id('softrdpDisableVIDitherFilter').checked,
+softrdpDisableVIDivotFilter = 'Video-SoftRDP[DisableVIDivotFilter]=' + id('softrdpDisableVIDivotFilter').checked,
+softrdpDisableVIGammaDither = 'Video-SoftRDP[DisableVIGammaDither]=' + id('softrdpDisableVIGammaDither').checked,
+softrdpDisableVIAA = 'Video-SoftRDP[DisableVIAA]=' + id('softrdpDisableVIAA').checked,
 
 FrameBufferSetting = 'Video-Rice[FrameBufferSetting]=' + (id('FrameBufferSetting').checked ? '1' : '0'),
 NormalAlphaBlender = 'Video-Rice[NormalAlphaBlender]=false',
@@ -1179,6 +1186,7 @@ ParallelCropOverscanLeft = 'Video-Parallel[CropOverscanLeft]=' + id('ParallelCro
 ParallelCropOverscanRight = 'Video-Parallel[CropOverscanRight]=' + id('ParallelCropOverscanRight').value,
 ParallelCropOverscanBottom = 'Video-Parallel[CropOverscanBottom]=' + id('ParallelCropOverscanBottom').value,
 ParallelVerticalStretch = 'Video-Parallel[VerticalStretch]=' + id('ParallelVerticalStretch').value,
+softrdpWorkers = 'Video-SoftRDP[Workers]=' + id('softrdpWorkers').value,
 txCacheSize = 'Video-GLideN64[txCacheSize]=' + id('txCacheSize').value,
 txHiresVramLimit = 'Video-GLideN64[txHiresVramLimit]=' + id('txHiresVramLimit').value,
 GammaCorrectionLevel = 'Video-GLideN64[GammaCorrectionLevel]=' + id('GammaCorrectionLevel').value,
@@ -1797,6 +1805,8 @@ Parallel,NumWorkers,BusyLoop,ViMode,ViInterpolation,ViWidescreen,ViHideOverscan,
 threadedVideo,msaa,fxaa,aspectRatio,bufferSwapMode,useNativeResolutionFactor,bilinearMode,enableHalosRemoval,anisotropy,cache,txDump,txStrongCRC,txHiresEnable,txNoTextureFileStorage,EnableInaccurateTextureCoordinates,EnableDitheringPattern,EnableHiresNoiseDithering,DitheringQuantization,RDRAMImageDitheringMode,EnableLOD,EnableHWLighting,EnableCoverage,EnableClipping,AsyncShaderCompilation,EnableShadersStorage,EnableLegacyBlending,EnableHybridFilter,EnableCustomSettings,CorrectTexrectCoords,EnableNativeResTexrects,BackgroundsMode,EnableTexCoordBounds,EnableFBEmulation,EnableCopyAuxiliaryToRDRAM,EnableN64DepthCompare,ForceDepthBufferClear,DisableFBInfo,FBInfoReadColorChunk,FBInfoReadDepthChunk,EnableCopyColorToRDRAM,EnableCopyDepthToRDRAM,EnableCopyColorFromRDRAM,EnableCopyDepthToMainDepthBuffer,EnableOverscan,OverscanNtscTop,OverscanNtscLeft,OverscanNtscRight,OverscanNtscBottom,OverscanPalTop,OverscanPalLeft,OverscanPalRight,OverscanPalBottom,txFilterMode,txEnhancementMode,txDeposterize,txFilterIgnoreBG,txCacheSize,txHiresVramLimit,txHiresFullAlphaChannel,txHresAltCRC,txCacheCompression, txForce16bpp, txSaveCache,txPathSetting,txCachePathSetting,txDumpPathSetting,hkTexDump,hkStrongCRC,hkHdTexReload,hkHdTexToggle,hkInaccurateTexCords,hkVsync,hkFBEmulation,hkN64DepthCompare,hkOsdVis,hkOsdFps,hkOsdPercent,hkOsdInternalResolution,hkOsdRenderingResolution,hkTexCoordBounds,hkNativeResTexrects,hkForceGammaCorrection,ForceGammaCorrection,GammaCorrectionLevel,fontName,fontSize,fontColor,ShowFPS,ShowVIS,ShowPercent,ShowInternalResolution,ShowRenderingResolution,ShowStatistics,CountersPos, /* GLideN64 */
 
 ParallelFullscreen,ParallelUpscaling,ParallelScreenWidth,ParallelScreenHeight,ParallelSuperscaledReads,ParallelSuperscaledDither,ParallelDeinterlaceMode,ParallelCropOverscanEnable,ParallelCropOverscanTop,ParallelCropOverscanLeft,ParallelCropOverscanRight,ParallelCropOverscanBottom,ParallelVerticalStretch,ParallelVIAA,ParallelDivot,ParallelGammaDither,ParallelVIBilerp,ParallelVIDither,ParallelDownScale,ParallelNativeTextLOD,ParallelNativeTextRECT,ParallelSynchronousRDP,ParallelWidescreenStretch,ParallelVSync, /* Parallel */
+
+softrdpScale,softrdpDisableVIDitherFilter,softrdpDisableVIDivotFilter,softrdpDisableVIGammaDither,softrdpDisableVIAA,softrdpWorkers,/* softrdp */
 
 FrameBufferSetting,FrameBufferWriteBackControl,RenderToTexture,ScreenUpdateSetting,NormalAlphaBlender,FastTextureLoading,AccurateTextureMapping,InN64Resolution,SaveVRAM,DoubleSizeForSmallTxtrBuf,DefaultCombinerDisable,EnableHacks,WinFrameMode,FullTMEMEmulation,OpenGLVertexClipper,EnableSSE,SkipFrame,TexRectOnly,SmallTextureOnly,LoadHiResCRCOnly,LoadHiResTextures,DumpTexturesToFiles,RiceShowFPS,Mipmapping,FogMethod,ForceTextureFilter,TextureEnhancement,TextureEnhancementControl,TextureQuality,OpenGLDepthBufferSetting,RiceMultiSampling,ColorQuality,OpenGLRenderSetting,AnisotropicFiltering,ForcePolygonOffset,PolygonOffsetFactor,PolygonOffsetUnits, /* Rice */
 

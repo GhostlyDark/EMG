@@ -1605,6 +1605,21 @@ HTS: Read textures as they are needed from hard disk."><select id="cache">
 <p><input id="ParallelVIDither" type="checkbox" data-store="ParallelVIDither" checked><label for="ParallelVIDither">VI dither</label></p>
 </div>
 <p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>
+<div id="softrdpAnchor" class="anchor"></div>
+<p class="headline">SoftRDP</p>
+<p>&nbsp;</p>
+<p title="Double the internal resolution." ><input id="softrdpScale" type="checkbox" data-store="softrdpScale" checked><label for="softrdpScale">Double scale</label></p>
+<p>&nbsp;</p>
+<p title="Disable VI dither reconstruction even when requested by the game." ><input id="softrdpDisableVIDitherFilter" type="checkbox" data-store="softrdpDisableVIDitherFilter"><label for="softrdpDisableVIDitherFilter">Disable VI dither filter</label></p>
+<p>&nbsp;</p>
+<p title="Disable the VI divot filter even when requested by the game." ><input id="softrdpDisableVIDivotFilter" type="checkbox" data-store="softrdpDisableVIDivotFilter"><label for="softrdpDisableVIDivotFilter">Disable VI divot filter</label></p>
+<p>&nbsp;</p>
+<p title="Disable VI gamma dither even when requested by the game." ><input id="softrdpDisableVIGammaDither" type="checkbox" data-store="softrdpDisableVIGammaDither"><label for="softrdpDisableVIGammaDither">Disable VI gamma filter</label></p>
+<p>&nbsp;</p>
+<p title="Disable VI anti-aliasing even when requested by the game (bilinear resampling is kept)." ><input id="softrdpDisableVIAA" type="checkbox" data-store="softrdpDisableVIAA"><label for="softrdpDisableVIAA">Disable VI anti-aliasing</label></p>
+<p>&nbsp;</p><p>&nbsp;</p>
+<p title="Number of logical processors to use. 0 uses all."><input id="softrdpWorkers" type="range" min="0" max="12" step="1" value="0"><label for="softrdpWorkers"><span id="softrdpWorkersText">0</span>: Workers</label><button class="floatright" data-value="0" id="resetsoftrdpWorkers">Reset</button></p>
+<p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>
 <div id="riceAnchor" class="anchor"></div>
 <p class="headline">Rice</p>
 <p>&nbsp;</p>
