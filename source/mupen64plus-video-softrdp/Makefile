@@ -214,12 +214,7 @@ SHARED32_OBJS  := $(patsubst src/plugin/%.c,$(BUILD32_DIR)/plugin_%.o,$(PLUGIN_S
 PJ64_OBJS      := $(patsubst src/plugin/pj64/%.c,$(BUILD32_DIR)/pj64_%.o,$(PJ64_SRCS))
 
 PJ64_DLL := $(BUILD32_DIR)/softrdp-pj64.dll
-# A Windows DLL always lands in build/, next to where a Windows host puts it.
-ifeq ($(TARGET_WINDOWS),1)
 M64P_DLL := $(BUILD_DIR)/mupen64plus-video-softrdp$(DLL)
-else
-M64P_DLL := $(OBJ_DIR)/mupen64plus-video-softrdp$(DLL)
-endif
 
 # ---- Top-level targets -----------------------------------------------------
 .PHONY: all pj64 mupen64plus clean print-config
