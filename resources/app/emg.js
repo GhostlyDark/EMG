@@ -68,7 +68,7 @@ dropdowns = [
 
 
 
-if(isMac){ext = '.dylib';corelib = './mupen64plus' + ext}; /* macOS */
+if(isMac){ext = '.dylib';corelib = './mupen64plus' + ext;id('plugin_video_parallel').disabled = true}; /* macOS */
 if(!isLinux)id('master_volume').style.display = 'none'; /* hide Linux exclusive settings */
 
 
@@ -94,7 +94,7 @@ if(name.includes('mupen64plus-audio-')){id('audioCustom').appendChild(newPlugin)
 else if(name.includes('mupen64plus-input-')){id('inputCustom').appendChild(newPlugin);id('inputCustom').style.display = 'block'}
 else if(name.includes('mupen64plus-rsp-')){id('rspCustom').appendChild(newPlugin);id('rspCustom').style.display = 'block'}
 else if(name.includes('mupen64plus-video-')){
-if(newPlugin.textContent === 'rt64'){newPlugin.textContent = 'RT64';id('gfxModern').appendChild(newPlugin)}
+if(newPlugin.textContent === 'rt64'){id('plugin_video_rt64').disabled = false}
 else{id('gfxCustom').appendChild(newPlugin);id('gfxCustom').style.display = 'block'}}}}
 
 

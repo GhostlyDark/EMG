@@ -139,6 +139,7 @@
 <button class="floatright" id="openPluginFolder">Show folder</button>
 <div title="HLE and LLE:
 - GLideN64
+- RT64 (not yet available)
 
 LLE:
 - Angrylion Plus
@@ -153,14 +154,15 @@ Some video plugins can only run in either HLE or LLE, in which case the
 required setting is enforced and Parallel RSP is used as the RSP plugin if
 Mupen64Plus HLE is selected for LLE video plugins (Angrylion, Parallel RDP, SoftRDP)."><select class="width250m" id="gfx">
 <optgroup label="Modern" id="gfxModern">
-<option value="mupen64plus-video-GLideN64" selected>GLideN64</option>
-<option value="mupen64plus-video-angrylion-plus">Angrylion Plus</option>
-<option value="mupen64plus-video-parallel">Parallel RDP</option>
-<option value="mupen64plus-video-softrdp">SoftRDP</option>
+<option id="plugin_video_gliden64" value="mupen64plus-video-GLideN64" selected>GLideN64</option>
+<option id="plugin_video_angrylion" value="mupen64plus-video-angrylion-plus">Angrylion Plus</option>
+<option id="plugin_video_parallel" value="mupen64plus-video-parallel">Parallel RDP</option>
+<option id="plugin_video_rt64" value="mupen64plus-video-rt64" disabled>RT64</option>
+<option id="plugin_video_softrdp" value="mupen64plus-video-softrdp">SoftRDP</option>
 </optgroup>
 <optgroup label="Legacy" id="gfxLegacy">
-<option value="mupen64plus-video-rice">Rice</option>
-<option value="mupen64plus-video-glide64mk2">Glide64 MK2</option>
+<option id="plugin_video_rice" value="mupen64plus-video-rice">Rice</option>
+<option id="plugin_video_glide64mk2" value="mupen64plus-video-glide64mk2">Glide64 MK2</option>
 </optgroup>
 <optgroup label="Custom" id="gfxCustom">
 </optgroup>
@@ -168,7 +170,7 @@ Mupen64Plus HLE is selected for LLE video plugins (Angrylion, Parallel RDP, Soft
 <p>&nbsp;</p>
 <select class="width250m" id="audio">
 <optgroup label="Bundled">
-<option value="mupen64plus-audio-sdl" selected>Mupen64Plus Audio SDL</option>
+<option id="plugin_audio_sdl" value="mupen64plus-audio-sdl" selected>Mupen64Plus Audio SDL</option>
 </optgroup>
 <optgroup label="Custom" id="audioCustom">
 </optgroup>
@@ -177,9 +179,9 @@ Mupen64Plus HLE is selected for LLE video plugins (Angrylion, Parallel RDP, Soft
 <div title="GameCube Adapter: Only works with official Wii U GameCube Adapter
 Raphnetraw: Only works with Raphnetraw adapters"><select class="width250m" id="input">
 <optgroup label="Bundled" id="inputBundled">
-<option value="mupen64plus-input-sdl" selected>Mupen64Plus Input SDL</option>
-<option value="mupen64plus-input-gca">GameCube Adapter</option>
-<option value="mupen64plus-input-raphnetraw">Raphnetraw</option>
+<option id="plugin_input_sdl" value="mupen64plus-input-sdl" selected>Mupen64Plus Input SDL</option>
+<option id="plugin_input_gca" value="mupen64plus-input-gca">GameCube Adapter</option>
+<option id="plugin_input_raphnetraw" value="mupen64plus-input-raphnetraw">Raphnetraw</option>
 </optgroup>
 <optgroup label="Custom" id="inputCustom">
 </optgroup>
@@ -195,10 +197,10 @@ Some video plugins can only run in either HLE or LLE, in which case the
 required setting is enforced and Parallel RSP is used as the RSP plugin if
 Mupen64Plus HLE is selected for LLE video plugins (Angrylion, Parallel RDP)."><select class="width250m" id="rsp">
 <optgroup label="Bundled" id="rspBundled">
-<option value="mupen64plus-rsp-hle" selected>Mupen64Plus HLE</option>
-<option value="mupen64plus-rsp-parallel">Parallel RSP</option>
-<option value="mupen64plus-rsp-cxd4">Static Interpreter</option>
-<option value="mupen64plus-rsp-z64">Z64 RSP</option>
+<option id="plugin_rsp_hle" value="mupen64plus-rsp-hle" selected>Mupen64Plus HLE</option>
+<option id="plugin_rsp_parallel" value="mupen64plus-rsp-parallel">Parallel RSP</option>
+<option id="plugin_rsp_cxd4" value="mupen64plus-rsp-cxd4">Static Interpreter</option>
+<option id="plugin_rsp_z64" value="mupen64plus-rsp-z64">Z64 RSP</option>
 </optgroup>
 <optgroup label="Custom" id="rspCustom">
 </optgroup>
@@ -208,9 +210,9 @@ Mupen64Plus HLE is selected for LLE video plugins (Angrylion, Parallel RDP)."><s
 <p>&nbsp;</p>
 <div title="RSP plugin used when encountering an unknown ucode (Mupen64Plus HLE RSP only)."><select class="width250m" id="RspFallback">
 <optgroup label="Bundled" id="RspFallbackBundled">
-<option value="mupen64plus-rsp-parallel" selected>Parallel RSP</option>
-<option value="mupen64plus-rsp-cxd4">Static Interpreter</option>
-<option value="mupen64plus-rsp-z64">Z64 RSP</option>
+<option id="plugin_rsp_parallel" value="mupen64plus-rsp-parallel" selected>Parallel RSP</option>
+<option id="plugin_rsp_cxd4" value="mupen64plus-rsp-cxd4">Static Interpreter</option>
+<option id="plugin_rsp_z64" value="mupen64plus-rsp-z64">Z64 RSP</option>
 </optgroup>
 </select><label for="RspFallback">RSP fallback</label>
 <span class="floatright" title="Forward JPEG decoding tasks to another RSP plugin if a working fallback has been found."><input id="rspJPG" type="checkbox" data-store="rspJPG" checked><label for="rspJPG">Forward JPEG tasks</label></span></div>

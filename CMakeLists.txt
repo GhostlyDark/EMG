@@ -249,17 +249,19 @@ ExternalProject_Add(mupen64plus-video-GLideN64
 )
 
 # mupen64plus-video-parallel
-ExternalProject_Add(mupen64plus-video-parallel
-    SOURCE_DIR ${SOURCEDIR}/mupen64plus-video-parallel
-
-    INSTALL_COMMAND ""
-
-    BUILD_IN_SOURCE False
-
-    BINARY_DIR ${CMAKE_BINARY_DIR}/mupen64plus-video-parallel
-
-    BUILD_BYPRODUCTS ${CMAKE_BINARY_DIR}/mupen64plus-video-parallel/mupen64plus-video-parallel${LIB_EXT}
-)
+if(NOT APPLE)
+    ExternalProject_Add(mupen64plus-video-parallel
+        SOURCE_DIR ${SOURCEDIR}/mupen64plus-video-parallel
+    
+        INSTALL_COMMAND ""
+    
+        BUILD_IN_SOURCE False
+    
+        BINARY_DIR ${CMAKE_BINARY_DIR}/mupen64plus-video-parallel
+    
+        BUILD_BYPRODUCTS ${CMAKE_BINARY_DIR}/mupen64plus-video-parallel/mupen64plus-video-parallel${LIB_EXT}
+    )
+endif()
 
 # mupen64plus-video-softrdp
 ExternalProject_Add(mupen64plus-video-softrdp
@@ -403,8 +405,10 @@ ExternalProject_Get_property(mupen64plus-video-GLideN64 BUILD_BYPRODUCTS)
 set(MUPEN64PLUS_PLUGIN_GFX_GLIDEN64 ${BUILD_BYPRODUCTS})
 set(GLIDEN64_INI ${SOURCEDIR}/mupen64plus-video-GLideN64/ini/GLideN64.custom.ini)
 
-ExternalProject_Get_property(mupen64plus-video-parallel BUILD_BYPRODUCTS)
-set(MUPEN64PLUS_PLUGIN_GFX_PARALLEL ${BUILD_BYPRODUCTS})
+if(NOT APPLE)
+    ExternalProject_Get_property(mupen64plus-video-parallel BUILD_BYPRODUCTS)
+    set(MUPEN64PLUS_PLUGIN_GFX_PARALLEL ${BUILD_BYPRODUCTS})
+endif()
 
 ExternalProject_Get_property(mupen64plus-video-softrdp BUILD_BYPRODUCTS)
 set(MUPEN64PLUS_PLUGIN_GFX_SOFTRDP ${BUILD_BYPRODUCTS})
@@ -463,7 +467,9 @@ install(FILES ${MUPEN64PLUS_PLUGIN_GFX_ANGRYLION} DESTINATION ${INSTALL_PATH}/pl
 
 install(FILES ${MUPEN64PLUS_PLUGIN_GFX_GLIDEN64} DESTINATION ${INSTALL_PATH}/plugin)
 
-install(FILES ${MUPEN64PLUS_PLUGIN_GFX_PARALLEL} DESTINATION ${INSTALL_PATH}/plugin)
+if(NOT APPLE)
+    install(FILES ${MUPEN64PLUS_PLUGIN_GFX_PARALLEL} DESTINATION ${INSTALL_PATH}/plugin)
+endif()
 
 install(FILES ${MUPEN64PLUS_PLUGIN_GFX_SOFTRDP} DESTINATION ${INSTALL_PATH}/plugin)
 
