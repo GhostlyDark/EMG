@@ -137,30 +137,18 @@
 </div>
 <div id="core_plugins" class="hide mt-15">
 <button class="floatright" id="openPluginFolder">Show folder</button>
-<div title="HLE and LLE:
-- GLideN64
-- RT64 (not yet available)
-
-LLE:
-- Angrylion Plus
-- Parallel RDP
-- SoftRDP
-
-HLE:
-- Rice
-- Glide64 MK2
-
-Some video plugins can only run in either HLE or LLE, in which case the
+<div title="Some video plugins can only run in either HLE or LLE, in which case the
 required setting is enforced and Parallel RSP is used as the RSP plugin if
 Mupen64Plus HLE is selected for LLE video plugins (Angrylion, Parallel RDP, SoftRDP)."><select class="width250m" id="gfx">
-<optgroup label="Modern" id="gfxModern">
+<optgroup label="Modern (HLE and LLE)" id="gfxModern">
 <option id="plugin_video_gliden64" value="mupen64plus-video-GLideN64" selected>GLideN64</option>
+</optgroup>
+<optgroup label="Modern (LLE)" id="gfxModernLLE">
 <option id="plugin_video_angrylion" value="mupen64plus-video-angrylion-plus">Angrylion Plus</option>
 <option id="plugin_video_parallel" value="mupen64plus-video-parallel">Parallel RDP</option>
-<option id="plugin_video_rt64" value="mupen64plus-video-rt64" disabled>RT64</option>
 <option id="plugin_video_softrdp" value="mupen64plus-video-softrdp">SoftRDP</option>
 </optgroup>
-<optgroup label="Legacy" id="gfxLegacy">
+<optgroup label="Legacy (HLE)" id="gfxLegacy">
 <option id="plugin_video_rice" value="mupen64plus-video-rice">Rice</option>
 <option id="plugin_video_glide64mk2" value="mupen64plus-video-glide64mk2">Glide64 MK2</option>
 </optgroup>

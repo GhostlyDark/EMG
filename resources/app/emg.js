@@ -94,7 +94,7 @@ if(name.includes('mupen64plus-audio-')){id('audioCustom').appendChild(newPlugin)
 else if(name.includes('mupen64plus-input-')){id('inputCustom').appendChild(newPlugin);id('inputCustom').style.display = 'block'}
 else if(name.includes('mupen64plus-rsp-')){id('rspCustom').appendChild(newPlugin);id('rspCustom').style.display = 'block'}
 else if(name.includes('mupen64plus-video-')){
-if(newPlugin.textContent === 'rt64'){id('plugin_video_rt64').disabled = false}
+if(newPlugin.textContent === 'rt64'){newPlugin.textContent = 'RT64';id('gfxModern').appendChild(newPlugin)}
 else{id('gfxCustom').appendChild(newPlugin);id('gfxCustom').style.display = 'block'}}}}
 
 
