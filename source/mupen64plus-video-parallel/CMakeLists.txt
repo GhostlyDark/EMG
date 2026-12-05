@@ -28,13 +28,15 @@ if(ENABLE_IPO AND (CMAKE_BUILD_TYPE STREQUAL "Release"))
     set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
 endif()
 
+set(OpenGL_GL_PREFERENCE GLVND)
+
+find_package(OpenGL REQUIRED)
+
 if(WIN32)
-    find_package(OpenGL REQUIRED)
     add_definitions(-DVK_USE_PLATFORM_WIN32_KHR)
 endif()
 
-
-if (CONFIG_GUI)
+if(CONFIG_GUI)
     set(CMAKE_AUTOMOC ON)
     set(CMAKE_AUTORCC ON)
     set(CMAKE_AUTOUIC ON)
@@ -82,7 +84,7 @@ set(PARALLEL_SOURCES
     parallel_imp.cpp
 )
 
-if (CONFIG_GUI)
+if(CONFIG_GUI)
     list(APPEND PARALLEL_SOURCES
         UserInterface/MainDialog.cpp
         UserInterface/MainDialog.ui
@@ -99,13 +101,16 @@ target_include_directories(${NAME_PLUGIN_M64P} PUBLIC
     volk
     vulkan
     vulkan-headers/include
-    util)
+    util
+)
 
 if(WIN32)
     target_link_libraries(${NAME_PLUGIN_M64P} ${OPENGL_LIBRARIES} -lwinmm)
+else()
+    target_link_libraries(${NAME_PLUGIN_M64P} ${OPENGL_LIBRARIES})
 endif()
 
-if (CONFIG_GUI)
+if(CONFIG_GUI)
     target_link_libraries(${NAME_PLUGIN_M64P} Qt6::Gui Qt6::Widgets)
 endif(CONFIG_GUI)
 
