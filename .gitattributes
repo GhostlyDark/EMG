@@ -1,6 +1,13 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
-# Make sure the primary language is always Javascript
+# Make sure the primary language is always JavaScript
 *.* linguist-detectable=false
-*.js linguist-detectable=true
+source/**/*.* linguist-detectable=false
+source/**/* linguist-detectable=false
+source/**/*.frag linguist-detectable=false
+source/**/*.sh linguist-detectable=false
+source/**/Makefile linguist-detectable=false
+resources/app/*.htm linguist-detectable=false
+resources/app/*.css linguist-detectable=false
+resources/app/*.js linguist-detectable=true
