@@ -335,7 +335,7 @@ EnableOverscanDisable()
 function EnableParallelOverscanDisable(){
 if(id('ParallelCropOverscanEnable').checked){overscan_parallel.forEach(os => {id(os).disabled = false})}
 else{overscan_parallel.forEach(os => {id(os).disabled = true})}}
-id('ParallelCropOverscanEnable').addEventListener('change', EnableOverscanDisable)
+id('ParallelCropOverscanEnable').addEventListener('change', EnableParallelOverscanDisable)
 EnableParallelOverscanDisable()
 
 function txNoTextureFileStorageDisable(){
