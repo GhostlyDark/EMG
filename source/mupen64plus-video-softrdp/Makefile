@@ -52,6 +52,11 @@ TARGET_WINDOWS := 0
 DLL := .so
 endif
 
+UNAME ?= $(shell uname -s)
+ifeq ("$(UNAME)","Darwin")
+DLL := .dylib
+endif
+
 # build   = 64-bit objects + mupen64plus DLL
 # build32 = 32-bit objects + Project64 DLL
 BUILD_DIR   := build
