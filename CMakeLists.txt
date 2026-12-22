@@ -11,14 +11,17 @@ endif()
 if(WIN32)
     set(LIB_EXT ".dll")
     set(BIN_EXT ".exe")
+    set(NO_ASM "NO_ASM=0")
     set(GCA_LIB "mupen64plus_input_gca.dll")
 elseif(APPLE)
     set(LIB_EXT ".dylib")
     set(BIN_EXT "")
+    set(NO_ASM "NO_ASM=1")
     set(GCA_LIB "libmupen64plus_input_gca.dylib")
 else()
     set(LIB_EXT ".so")
     set(BIN_EXT "")
+    set(NO_ASM "NO_ASM=0")
     set(GCA_LIB "libmupen64plus_input_gca.so")
 endif()
 
@@ -52,7 +55,7 @@ ExternalProject_Add(mupen64plus-core
     BUILD_COMMAND make all -f ${SOURCEDIR}/mupen64plus-core/projects/unix/Makefile
         SRCDIR=${SOURCEDIR}/mupen64plus-core/src
         SUBDIR=${SOURCEDIR}/mupen64plus-core/subprojects
-        ACCURATE_FPU=1 NEW_DYNAREC=0 OSD=0 TARGET=mupen64plus${LIB_EXT}
+        ACCURATE_FPU=1 NEW_DYNAREC=0 ${NO_ASM} OSD=0 TARGET=mupen64plus${LIB_EXT}
 
     BUILD_IN_SOURCE False
 
