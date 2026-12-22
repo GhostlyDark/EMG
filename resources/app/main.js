@@ -55,10 +55,13 @@ protocol.registerSchemesAsPrivileged([
 Menu.setApplicationMenu(Menu.buildFromTemplate([
 	{label: 'Menu', submenu: [
 		{label: 'Reload window', accelerator: 'CmdOrCtrl+R', role: 'forceReload'},
+		{type: 'separator'},
 		{label: 'Developer tools', accelerator: 'CmdOrCtrl+I', role: 'toggleDevTools'},
+		{type: 'separator'},
 		{label: 'Increase zoom', accelerator: 'CmdOrCtrl+numadd', role: 'zoomin'},
 		{label: 'Decrease zoom', accelerator: 'CmdOrCtrl+numsub', role: 'zoomout'},
 		{label: 'Reset zoom', accelerator: 'CmdOrCtrl+num0', role: 'resetzoom'},
+		{type: 'separator'},
 		{label: 'Reset settings', accelerator: 'CmdOrCtrl+N', click(){const choice = dialog.showMessageBoxSync(win,deleteDialog);if(choice !== 1){session.defaultSession.clearStorageData();session.defaultSession.clearCache()}}},
 	]}
 ]))
