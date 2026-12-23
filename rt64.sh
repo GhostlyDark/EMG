@@ -29,11 +29,21 @@ rt64_release_dir="$rt64_build_dir/Release"
 
 # Platform specific settings
 
-ext=".so"
-
 if [[ $(uname -s) = MINGW64* ]]; then
 
     ext=".dll"
+
+elif [[ $(uname -s) = Darwin* ]]; then
+
+    ext=".dylib"
+
+    rsc_dir="$emg_dir/EMG.app/Contents/Resources"
+    m64p_dir="$rsc_dir/m64p"
+    plugin_dir="$m64p_dir/plugin"
+
+else 
+
+    ext=".so"
 
 fi
 
@@ -74,9 +84,7 @@ if [[ $(uname -s) = MINGW64* ]]; then
     cmake -S "$rt64_dir" -B "$rt64_build_dir" -G "Visual Studio 17 2022"
     cmake --build "$rt64_build_dir" --config Release --parallel "$threads"
 
-fi
-
-if [[ $(uname -s) = Linux* ]]; then
+else
 
     cmake -S "$rt64_dir" -B "$rt64_build_dir" -DCMAKE_BUILD_TYPE=Release
     cmake --build "$rt64_build_dir" --parallel "$threads"
@@ -92,9 +100,7 @@ if [[ $(uname -s) = MINGW64* ]]; then
     cp "$rt64_build_dir"/dxcompiler.dll "$rt64_build_dir"/dxil.dll "$m64p_dir"
     cp "$rt64_release_dir"/rt64$ext "$plugin_dir"
 
-fi
-
-if [[ $(uname -s) = Linux* ]]; then
+else
 
     cp "$rt64_build_dir"/rt64$ext "$plugin_dir"
 
