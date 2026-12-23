@@ -23,6 +23,7 @@ set(GLideNHQ_SOURCES
 )
 
 list(APPEND GLideNHQ_SOURCES
+  zstd/zstd.c
   zstd/zstd_zlibwrapper.c
   zstd/gzclose.c
   zstd/gzlib.c
@@ -97,17 +98,14 @@ if( GLIDEN64_BUILD_TYPE STREQUAL "Debug")
   if(MINGW OR BCMHOST OR APPLE OR USE_SYSTEM_LIBS)
     FIND_PACKAGE( ZLIB REQUIRED )
     FIND_PACKAGE( PNG REQUIRED )
-    FIND_PACKAGE( zstd REQUIRED )
     target_link_libraries(GLideNHQd
       ${PNG_LIBRARIES}
       ${ZLIB_LIBRARIES}
-      zstd
       osald
     )
   elseif(ANDROID)
       target_link_libraries(GLideNHQ PRIVATE
               ${ANDROID_LIB_PATH}/libs/${BUILD_VARIANT}/${ANDROID_ABI}/libpng.a
-              ${ANDROID_LIB_PATH}/libs/${BUILD_VARIANT}/${ANDROID_ABI}/libzstd.a
               z
               dl
               osal
@@ -116,7 +114,6 @@ if( GLIDEN64_BUILD_TYPE STREQUAL "Debug")
     target_link_libraries(GLideNHQd PRIVATE
       ${CMAKE_CURRENT_SOURCE_DIR}/lib/libpng.a
       ${CMAKE_CURRENT_SOURCE_DIR}/lib/libz.a
-      ${CMAKE_CURRENT_SOURCE_DIR}/lib/libzstd.a
       dl
       osald
     )
@@ -133,23 +130,19 @@ else( GLIDEN64_BUILD_TYPE STREQUAL "Debug")
     target_link_libraries(GLideNHQ PRIVATE
       /mnt/utmp/codeblocks/usr/lib/libpng.a
       /mnt/utmp/codeblocks/usr/lib/libz.a
-      /mnt/utmp/codeblocks/usr/lib/libzstd.a
       osal
     )
   elseif(BCMHOST OR MINGW OR APPLE OR USE_SYSTEM_LIBS)
     FIND_PACKAGE( ZLIB REQUIRED )
     FIND_PACKAGE( PNG REQUIRED )
-    FIND_PACKAGE( zstd REQUIRED )
     target_link_libraries(GLideNHQ
       ${PNG_LIBRARIES}
       ${ZLIB_LIBRARIES}
-      zstd
       osal
     )
   elseif(ANDROID)
     target_link_libraries(GLideNHQ PRIVATE
       ${ANDROID_LIB_PATH}/libs/${BUILD_VARIANT}/${ANDROID_ABI}/libpng.a
-      ${ANDROID_LIB_PATH}/libs/${BUILD_VARIANT}/${ANDROID_ABI}/libzstd.a
       z
       dl
       osal
@@ -158,7 +151,6 @@ else( GLIDEN64_BUILD_TYPE STREQUAL "Debug")
     target_link_libraries(GLideNHQ PRIVATE
       ${CMAKE_CURRENT_SOURCE_DIR}/lib/libpng.a
       ${CMAKE_CURRENT_SOURCE_DIR}/lib/libz.a
-      ${CMAKE_CURRENT_SOURCE_DIR}/lib/libzstd.a
       dl
       osal
     )

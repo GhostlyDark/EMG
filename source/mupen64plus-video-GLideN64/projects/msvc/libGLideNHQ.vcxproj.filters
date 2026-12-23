@@ -52,6 +52,9 @@
     <ClCompile Include="..\..\src\GLideNHQ\TextureFilters.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\GLideNHQ\zstd\zstd.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\GLideNHQ\zstd\zstd_zlibwrapper.c">
       <Filter>Source Files</Filter>
     </ClCompile>

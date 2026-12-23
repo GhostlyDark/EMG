@@ -142,6 +142,7 @@
     <ClCompile Include="..\..\src\GLideNHQ\TxReSample.cpp" />
     <ClCompile Include="..\..\src\GLideNHQ\TxTexCache.cpp" />
     <ClCompile Include="..\..\src\GLideNHQ\TxUtil.cpp" />
+    <ClCompile Include="..\..\src\GLideNHQ\zstd\zstd.c" />
     <ClCompile Include="..\..\src\GLideNHQ\zstd\zstd_zlibwrapper.c" />
     <ClCompile Include="..\..\src\GLideNHQ\zstd\gzclose.c" />
     <ClCompile Include="..\..\src\GLideNHQ\zstd\gzlib.c" />

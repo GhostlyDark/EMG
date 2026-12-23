@@ -2,7 +2,6 @@
   "dependencies": [
     "libpng",
     "zlib",
-    "freetype",
-	"zstd"
+    "freetype"
   ]
 }
