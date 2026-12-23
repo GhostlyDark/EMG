@@ -1,0 +1,26 @@
+version: '2.12.7'
+prefix: '/opt/local'
+ports:
+  - name: cargo
+  - name: cmake
+  - name: coreutils
+  - name: freeglut
+  - name: freetype
+  - name: git
+  - name: glew
+  - name: gtk3
+  - name: hidapi
+  - name: libgcc
+  - name: libpng
+  - name: libsamplerate
+  - name: libsdl2
+  - name: nasm
+  - name: ninja
+  - name: pkgconfig
+  - name: rust
+  - name: speex
+  - name: speexDSP
+  - name: vulkan-headers
+  - name: wget
+  - name: zlib
+  - name: zstd

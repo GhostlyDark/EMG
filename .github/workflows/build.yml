@@ -54,3 +54,26 @@ jobs:
           name: emg-${{ env.GIT_REVISION }}-win-x64
           path: |
             build\EMG
+  macOS:
+    runs-on: macos-15
+    strategy:
+      matrix:
+        image: ["emg-mac-arm64"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: melusina-org/setup-macports@v1
+        id: 'macports'
+        with:
+          parameters: '.github/parameters/setup-macports.yaml'
+      - name: Prepare Environment
+        run: |
+          echo "GIT_REVISION=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+      - name: Build EMG (macOS arm64)
+        run: |
+          chmod u+x compile.sh macdep.sh && ./compile.sh && ./macdep.sh
+      - name: Upload EMG (macOS arm64)
+        uses: actions/upload-artifact@v7
+        with:
+          name: emg-${{ env.GIT_REVISION }}-mac-arm64
+          path: |
+            build/EMG
