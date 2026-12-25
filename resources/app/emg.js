@@ -903,8 +903,14 @@ id('showgbRAM4').addEventListener('click', function(){showInFolder(gbRAM4)})
 id('showMupencheat').addEventListener('click', function(){showInFolder(mupencheat)})
 
 id('openFile').addEventListener('click', function(){id('fileInput').click()})
+
+if(isMac){
+document.addEventListener('keyup', function(e){if(e.metaKey && e.which == 79){id('fileInput').click()}})
+document.addEventListener('keyup', function(e){if(e.metaKey && e.which == 76){id('launch').click()}})
+} else {
 document.addEventListener('keyup', function(e){if(e.ctrlKey && e.which == 79){id('fileInput').click()}})
 document.addEventListener('keyup', function(e){if(e.ctrlKey && e.which == 76){id('launch').click()}})
+}
 
 
 

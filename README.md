@@ -20,7 +20,7 @@ EMG is a launcher for [mupen64plus](https://github.com/GhostlyDark/mupen64plus-c
 
 - **CPU:** SSE3 capable (Electron)
 - **GPU:** OpenGL 2.1 (Rice), OpenGL 3.3 (Angrylion Plus, GLideN64, SoftRDP), Vulkan 1.1 (Parallel RDP)
-- **OS:** 64-bit version of Windows 10, Linux (e.g. Ubuntu 24.04) or macOS 13
+- **OS:** 64-bit version of Windows 10, Linux (e.g. Ubuntu 24.04) or macOS 15
 
 **GameCube adapter:**
 
@@ -36,6 +36,8 @@ Follow the [instructions](https://dolphin-emu.org/docs/guides/how-use-official-g
 - `Ctrl` + `Numpad+`: Zoom in
 - `Ctrl` + `Numpad-`: Zoom out
 - `Ctrl` + `Numpad0`: Zoom reset
+
+*On macOS, Command is used instead of Control.*
 
 **Release files:**
 
@@ -205,6 +207,14 @@ Plugin files are stored in `resources/m64p/plugin`.
 EMG does allow for unknown plugins to be added, as long as they follow the `mupen64plus-[type]-[name].[extension]` naming scheme.
 
 Accepted plugin types are `audio`, `input`, `rsp` and `video`.
+
+
+### Launching on macOS
+
+Opening the app may fail with an error message: `"EMG" is damaged and can't be opened.` This is nonsense and can be fixed by running:
+```
+xattr -d com.apple.quarantine EMG.app
+```
 
 
 ### Launching via Steam
