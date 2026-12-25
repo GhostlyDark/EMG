@@ -11,6 +11,8 @@ EMG is a launcher for [mupen64plus](https://github.com/GhostlyDark/mupen64plus-c
 - **Input:** [GameCube Adapter](https://github.com/GhostlyDark/mupen64plus-input-gca), [Mupen64Plus Input SDL](https://github.com/GhostlyDark/mupen64plus-input-sdl), [Raphnetraw](https://github.com/GhostlyDark/mupen64plus-input-raphnetraw)
 - **RSP:** [Mupen64Plus HLE](https://github.com/GhostlyDark/mupen64plus-rsp-hle), [Static Interpreter](https://github.com/GhostlyDark/rsp), [Parallel RSP](https://github.com/GhostlyDark/parallel-rsp), [Z64 RSP](https://github.com/GhostlyDark/mupen64plus-rsp-z64)
 
+*Parallel RDP does not work on macOS and is thus disabled for that platform.*
+
 **Bundled tools:**
 
 - [macdylibbundler](https://github.com/GhostlyDark/macdylibbundler): Bundle dependencies on macOS
@@ -20,7 +22,7 @@ EMG is a launcher for [mupen64plus](https://github.com/GhostlyDark/mupen64plus-c
 
 - **CPU:** SSE3 capable (Electron)
 - **GPU:** OpenGL 2.1 (Rice), OpenGL 3.3 (Angrylion Plus, GLideN64, SoftRDP), Vulkan 1.1 (Parallel RDP)
-- **OS:** 64-bit version of Windows 10, Linux (e.g. Ubuntu 24.04) or macOS 15
+- **OS:** Windows 10 (x86-64), Linux (x86-64, e.g. Ubuntu 24.04) or macOS 15 (arm64)
 
 **GameCube adapter:**
 
