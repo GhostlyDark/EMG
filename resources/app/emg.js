@@ -904,14 +904,6 @@ id('showMupencheat').addEventListener('click', function(){showInFolder(mupenchea
 
 id('openFile').addEventListener('click', function(){id('fileInput').click()})
 
-if(isMac){
-document.addEventListener('keyup', function(e){if(e.metaKey && e.which == 79){id('fileInput').click()}})
-document.addEventListener('keyup', function(e){if(e.metaKey && e.which == 76){id('launch').click()}})
-} else {
-document.addEventListener('keyup', function(e){if(e.ctrlKey && e.which == 79){id('fileInput').click()}})
-document.addEventListener('keyup', function(e){if(e.ctrlKey && e.which == 76){id('launch').click()}})
-}
-
 
 
 id('videoLink').addEventListener('click', function(){

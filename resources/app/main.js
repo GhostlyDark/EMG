@@ -54,6 +54,9 @@ protocol.registerSchemesAsPrivileged([
 
 Menu.setApplicationMenu(Menu.buildFromTemplate([
 	{label: 'Menu', submenu: [
+		{label: 'Choose ROM', accelerator: 'CmdOrCtrl+O', click(){win.webContents.send('hkFileInput')}},
+		{label: 'Launch mupen64plus', accelerator: 'CmdOrCtrl+L', click(){win.webContents.send('hkLaunch')}},
+		{type: 'separator'},
 		{label: 'Reload window', accelerator: 'CmdOrCtrl+R', role: 'forceReload'},
 		{type: 'separator'},
 		{label: 'Developer tools', accelerator: 'CmdOrCtrl+I', role: 'toggleDevTools'},

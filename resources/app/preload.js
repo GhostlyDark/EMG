@@ -89,6 +89,9 @@ else if(data.includes('AttachCoreLib() Error:')){dialogError('Core failure','Cor
 else if(stdout === ''){data = 'Emulator crashed'}
 log.innerHTML = data})
 
+ipcRenderer.on('hkFileInput', () => {id('fileInput').click()})
+ipcRenderer.on('hkLaunch', () => {id('launch').click()})
+
 contextBridge.exposeInMainWorld('testROM',testROM)
 contextBridge.exposeInMainWorld('mupencheat',mupencheat)
 contextBridge.exposeInMainWorld('pluginDir',pluginDir)
